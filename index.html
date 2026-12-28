@@ -15,6 +15,7 @@
       --accent: #ffffff;
       --accent-text: #0a0a0a;
       --whatsapp: #25D366;
+      --warning: #f59e0b;
       --radius: 12px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -408,6 +409,13 @@
     .card-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
     .card-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
 
+    .low-stock-alert {
+      font-size: 0.78rem;
+      color: var(--warning);
+      font-weight: 600;
+      margin-top: -6px;
+    }
+
     /* Swatches */
     .swatches-row {
       display: flex;
@@ -753,19 +761,86 @@
     .step-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .step-card p { font-size: 0.9rem; color: var(--text-muted); }
 
-    /* Size Guide */
-    .size-guide-box {
+    /* FAQ */
+    .faq-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
-      margin-top: 24px;
+      padding: 18px 20px;
+      transition: border-color 0.2s;
     }
 
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .faq-item[open] {
+      border-color: #404040;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--text);
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Bloc Nous contacter */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     /* Footer */
     footer {
@@ -856,7 +931,8 @@
       <nav>
         <a href="#catalogue">Catalogue</a>
         <a href="#commander">Comment commander</a>
-        <a href="#tailles">Guide des tailles</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Nous contacter</a>
       </nav>
 
       <button class="btn-cart-header" id="open-cart" aria-label="Ouvrir le panier">
@@ -867,7 +943,7 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-tag">Catalogue Vitrine • Streetwear</div>
+    <div class="hero-tag">Catalogue Vitrine • Streetwear • Quantités limitées</div>
     <h1>MEYB STORE</h1>
     <p>Découvrez nos hoodies et nos t-shirts. Ajoutez vos pièces au panier puis envoyez-nous votre commande directement sur WhatsApp ou Instagram.</p>
     <div class="hero-actions">
@@ -879,6 +955,7 @@
   <!-- Bandeau d'informations -->
   <div class="info-strip">
     <div class="info-strip-inner">
+      <div class="info-item"><strong>Stock :</strong> <span>Quantités limitées</span></div>
       <div class="info-item"><strong>Hoodies :</strong> <span>Coupe oversize</span></div>
       <div class="info-item"><strong>Tailles :</strong> <span>Du S au XL</span></div>
       <div class="info-item"><strong>Expédition :</strong> <span>Sous 48/72h (relais ou domicile)</span></div>
@@ -890,7 +967,7 @@
     <div class="catalog-header">
       <div>
         <h2>Nos articles</h2>
-        <p class="catalog-subtitle">Tailles disponibles du S au XL • Cliquez sur une photo pour zoomer</p>
+        <p class="catalog-subtitle">Quantités limitées • Tailles du S au XL • Cliquez sur une photo pour zoomer</p>
       </div>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">Tout</button>
@@ -926,30 +1003,38 @@
     </div>
   </section>
 
-  <!-- Guide des tailles -->
-  <section class="section" id="tailles">
-    <h2>Guide des tailles</h2>
-    <div class="size-guide-box">
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Toutes nos pièces sont proposées du <strong>S au XL</strong>. Les <strong>hoodies ont une coupe oversize</strong> : prenez votre taille habituelle pour un rendu ample, ou une taille en dessous pour un rendu plus ajusté.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Taille</th>
-              <th>Tour de poitrine (cm)</th>
-              <th>Longueur (cm)</th>
-              <th>Conseil</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>S</strong></td><td>92 – 98</td><td>68</td><td>Ajusté / 1m60 – 1m70</td></tr>
-            <tr><td><strong>M</strong></td><td>99 – 105</td><td>70</td><td>Standard / 1m70 – 1m78</td></tr>
-            <tr><td><strong>L</strong></td><td>106 – 112</td><td>72</td><td>Ample / 1m78 – 1m85</td></tr>
-            <tr><td><strong>XL</strong></td><td>113 – 120</td><td>74</td><td>Large / 1m85+</td></tr>
-          </tbody>
-        </table>
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <h2>Questions fréquentes (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Livraison & délais</summary>
+        <p>Expédition sous 48/72h en point relais ou à domicile (ou remise en main propre).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Paiement</summary>
+        <p>Paiement sécurisé lors de l'échange sur Instagram ou WhatsApp (Virement, PayPal, etc.).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Tailles / Échanges</summary>
+        <p>Les hoodies taillent oversize. Besoin d'un conseil sur votre taille ? Envoyez-nous votre taille/poids en DM.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Entretien</summary>
+        <p>Lavage à 30°C sur l'envers pour préserver les motifs.</p>
+      </details>
+    </div>
+
+    <!-- Bouton Nous contacter -->
+    <div class="contact-box" id="contact">
+      <h3>Une question avant de commander ?</h3>
+      <p>Écrivez-nous directement en message privé, nous répondons rapidement.</p>
+      <div class="contact-actions">
+        <a href="https://www.instagram.com/meyb_store?dmpr=MWx0aWRwdTd4MnRwMQ==" target="_blank" rel="noopener" class="btn-primary">Nous contacter sur Instagram</a>
+        <a id="contact-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn-secondary">Nous contacter sur WhatsApp</a>
       </div>
     </div>
   </section>
@@ -958,6 +1043,7 @@
   <footer>
     <div class="footer-links">
       <a href="#catalogue">Catalogue</a>
+      <a href="#faq">FAQ</a>
       <a href="https://www.instagram.com/meyb_store?dmpr=MWx0aWRwdTd4MnRwMQ==" target="_blank" rel="noopener">Instagram</a>
       <button id="open-legal">Mentions légales</button>
     </div>
@@ -1013,7 +1099,7 @@
     // 1. VOS COORDONNÉES & LIEN GOOGLE SHEETS (CSV)
     // =========================================================================
     const INSTAGRAM_PROFILE = "https://www.instagram.com/meyb_store?dmpr=MWx0aWRwdTd4MnRwMQ==";
-    const WHATSAPP_NUMBER = "33665312007"; // <-- Remplacez par votre vrai numéro sans "+" ni espaces
+    const WHATSAPP_NUMBER = "33665312007";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT8T6-CMtZNi5arJG280MZkeL_AFfA1_q35LhnDCGgtdGS478hjMVDhBe2CsfB6Y303-vkecroPH6Pn/pub?gid=0&single=true&output=csv";
     const CART_STORAGE_KEY = "meyb_store_cart_v1";
 
@@ -1039,32 +1125,32 @@
     }
 
     // =========================================================================
-    // 3. IMAGES LOCALES PRÉSENTES DANS /images
+    // 3. IMAGES LOCALES EN WEBP DANS /images
     // =========================================================================
     const IMAGES_MAP = {
       // --- HOODIES ---
       "hoodie 5224|blanc": [
-        "images/hoodie-5224-blanc-1.jpg",
-        "images/hoodie-5224-blanc-2.jpg",
-        "images/hoodie-5224-blanc-3.jpg"
+        "images/hoodie-5224-blanc-1.webp",
+        "images/hoodie-5224-blanc-2.webp",
+        "images/hoodie-5224-blanc-3.webp"
       ],
       "hoodie 5229|noir": [
         "images/hoodie-5229-noir-1.webp",
         "images/hoodie-5229-noir-2.webp",
-        "images/hoodie-5229-noir-3.jpg"
+        "images/hoodie-5229-noir-3.webp"
       ],
       "hoodie 5232|bleu": [
-        "images/hoodie-5232-bleu-1.jpg",
-        "images/hoodie-5232-bleu-2.jpg",
-        "images/hoodie-5232-bleu-3.jpg"
+        "images/hoodie-5232-bleu-1.webp",
+        "images/hoodie-5232-bleu-2.webp",
+        "images/hoodie-5232-bleu-3.webp"
       ],
       "hoodie 5232|marron": [
         "images/hoodie-5232-marron-1.webp"
       ],
       "hoodie 5232|vert": [
-        "images/hoodie-5232-vert-1.jpg",
-        "images/hoodie-5232-vert-2.jpg",
-        "images/hoodie-5232-vert-3.jpg"
+        "images/hoodie-5232-vert-1.webp",
+        "images/hoodie-5232-vert-2.webp",
+        "images/hoodie-5232-vert-3.webp"
       ],
       "hoodie 5238|marron": [
         "images/hoodie-5238-marron-1.webp",
@@ -1085,34 +1171,34 @@
 
       // --- T-SHIRTS ---
       "t-shirt 5052|bleu": [
-        "images/tshirt-5052-bleu-1.jpg",
-        "images/tshirt-5052-bleu-2.jpg",
-        "images/tshirt-5052-bleu-3.jpg"
+        "images/tshirt-5052-bleu-1.webp",
+        "images/tshirt-5052-bleu-2.webp",
+        "images/tshirt-5052-bleu-3.webp"
       ],
       "t-shirt 5052|rose": [
-        "images/tshirt-5052-rose-1.jpg",
-        "images/tshirt-5052-rose-2.jpg",
-        "images/tshirt-5052-rose-3.jpg"
+        "images/tshirt-5052-rose-1.webp",
+        "images/tshirt-5052-rose-2.webp",
+        "images/tshirt-5052-rose-3.webp"
       ],
       "t-shirt 5053|blanc": [
-        "images/tshirt-5053-blanc-1.jpg",
-        "images/tshirt-5053-blanc-2.jpg",
-        "images/tshirt-5053-blanc-3.jpg"
+        "images/tshirt-5053-blanc-1.webp",
+        "images/tshirt-5053-blanc-2.webp",
+        "images/tshirt-5053-blanc-3.webp"
       ],
       "t-shirt 5053|noir": [
-        "images/tshirt-5053-noir-1.jpg",
-        "images/tshirt-5053-noir-2.jpg",
-        "images/tshirt-5053-noir-3.jpg"
+        "images/tshirt-5053-noir-1.webp",
+        "images/tshirt-5053-noir-2.webp",
+        "images/tshirt-5053-noir-3.webp"
       ],
       "t-shirt 5061|blanc": [
-        "images/tshirt-5061-blanc-1.jpg",
-        "images/tshirt-5061-blanc-2.jpg",
-        "images/tshirt-5061-blanc-3.jpg"
+        "images/tshirt-5061-blanc-1.webp",
+        "images/tshirt-5061-blanc-2.webp",
+        "images/tshirt-5061-blanc-3.webp"
       ],
       "t-shirt 5073|blanc": [
-        "images/tshirt-5073-blanc-1.jpg",
-        "images/tshirt-5073-blanc-2.jpg",
-        "images/tshirt-5073-blanc-3.jpg"
+        "images/tshirt-5073-blanc-1.webp",
+        "images/tshirt-5073-blanc-2.webp",
+        "images/tshirt-5073-blanc-3.webp"
       ],
       "t-shirt 5073|noir": [
         "images/tshirt-5073-noir-1.webp",
@@ -1120,16 +1206,16 @@
         "images/tshirt-5073-noir-3.webp"
       ],
       "t-shirt 5075|blanc": [
-        "images/tshirt-5075-blanc-1.jpg",
-        "images/tshirt-5075-blanc-2.jpg"
+        "images/tshirt-5075-blanc-1.webp",
+        "images/tshirt-5075-blanc-2.webp"
       ],
       "t-shirt 5075|noir": [
-        "images/tshirt-5075-noir-1.jpg",
-        "images/tshirt-5075-noir-2.jpg"
+        "images/tshirt-5075-noir-1.webp",
+        "images/tshirt-5075-noir-2.webp"
       ],
       "t-shirt 5081|bleu": [
-        "images/tshirt-5081-bleu-1.jpg",
-        "images/tshirt-5081-bleu-2.jpg"
+        "images/tshirt-5081-bleu-1.webp",
+        "images/tshirt-5081-bleu-2.webp"
       ],
       "t-shirt 5081|noir": [
         "images/tshirt-5081-noir-1.webp",
@@ -1143,8 +1229,8 @@
         "images/tshirt-5082-blanc-3.webp"
       ],
       "t-shirt 5082|marron": [
-        "images/tshirt-5082-marron-1.jpg",
-        "images/tshirt-5082-marron-2.jpg"
+        "images/tshirt-5082-marron-1.webp",
+        "images/tshirt-5082-marron-2.webp"
       ],
       "t-shirt 5083|noir": [
         "images/tshirt-5083-1.webp",
@@ -1152,24 +1238,24 @@
         "images/tshirt-5083-3.webp"
       ],
       "t-shirt 5084|blanc": [
-        "images/tshirt-5084-blanc-1.jpg",
-        "images/tshirt-5084-blanc-2.jpg",
-        "images/tshirt-5084-blanc-3.jpg"
+        "images/tshirt-5084-blanc-1.webp",
+        "images/tshirt-5084-blanc-2.webp",
+        "images/tshirt-5084-blanc-3.webp"
       ],
       "t-shirt 5084|noir": [
-        "images/tshirt-5084-noir-1.jpg",
-        "images/tshirt-5084-noir-2.jpg",
-        "images/tshirt-5084-noir-3.jpg"
+        "images/tshirt-5084-noir-1.webp",
+        "images/tshirt-5084-noir-2.webp",
+        "images/tshirt-5084-noir-3.webp"
       ],
       "t-shirt 5164|blanc": [
-        "images/tshirt-5164-blanc-1.jpg",
-        "images/tshirt-5164-blanc-2.jpg",
-        "images/tshirt-5164-blanc-3.jpg"
+        "images/tshirt-5164-blanc-1.webp",
+        "images/tshirt-5164-blanc-2.webp",
+        "images/tshirt-5164-blanc-3.webp"
       ],
       "t-shirt 5164|noir": [
-        "images/tshirt-5164-noir-1.jpg",
-        "images/tshirt-5164-noir-2.jpg",
-        "images/tshirt-5164-noir-3.jpg"
+        "images/tshirt-5164-noir-1.webp",
+        "images/tshirt-5164-noir-2.webp",
+        "images/tshirt-5164-noir-3.webp"
       ]
     };
 
@@ -1277,10 +1363,10 @@
         const description = colDesc !== -1 ? (r[colDesc] || "").trim() : "";
 
         const sizes = {
-          S: parseStock(r[colS]) > 0,
-          M: parseStock(r[colM]) > 0,
-          L: parseStock(r[colL]) > 0,
-          XL: parseStock(r[colXL]) > 0
+          S: parseStock(r[colS]),
+          M: parseStock(r[colM]),
+          L: parseStock(r[colL]),
+          XL: parseStock(r[colXL])
         };
 
         const groupKey = rawName.toLowerCase();
@@ -1361,7 +1447,7 @@
       state = {};
       PRODUCTS.forEach(p => {
         const firstVariant = p.variants[0];
-        const firstSize = SIZE_ORDER.find(sz => firstVariant.sizes[sz]) || null;
+        const firstSize = SIZE_ORDER.find(sz => firstVariant.sizes[sz] > 0) || null;
         state[p.id] = { variantIndex: 0, imageIndex: 0, selectedSize: firstSize };
       });
     }
@@ -1411,7 +1497,8 @@
         const hasImages = imgs.length > 0;
         const currentImg = hasImages ? imgs[s.imageIndex % imgs.length] : "";
         const hasMultipleImages = imgs.length > 1;
-        const canAdd = Boolean(s.selectedSize && variant.sizes[s.selectedSize]);
+        const selectedStock = s.selectedSize ? variant.sizes[s.selectedSize] : 0;
+        const canAdd = Boolean(s.selectedSize && selectedStock > 0);
 
         const card = document.createElement("article");
         card.className = "card";
@@ -1461,7 +1548,7 @@
 
             <div class="sizes">
               ${SIZE_ORDER.map(size => {
-                const available = variant.sizes[size];
+                const available = variant.sizes[size] > 0;
                 const isActive = s.selectedSize === size && available;
                 return `
                   <button
@@ -1474,6 +1561,10 @@
                 `;
               }).join("")}
             </div>
+
+            ${canAdd && selectedStock <= 2
+              ? `<div class="low-stock-alert">${selectedStock === 1 ? "Dernière pièce disponible en " + s.selectedSize : "Quantité limitée : " + selectedStock + " restantes en " + s.selectedSize}</div>`
+              : ""}
 
             <button class="card-btn" data-action="add" data-id="${product.id}" ${canAdd ? "" : "disabled"}>
               ${canAdd ? `Ajouter au panier (${s.selectedSize})` : "Rupture de stock"}
@@ -1490,7 +1581,7 @@
       const s = state[product.id];
       const variant = product.variants[s.variantIndex];
       const size = s.selectedSize;
-      if (!size || !variant.sizes[size]) return;
+      if (!size || variant.sizes[size] <= 0) return;
 
       const key = `${product.id}-${variant.colorName}-${size}`;
       const existing = cart.find(item => item.key === key);
@@ -1584,8 +1675,8 @@
         s.variantIndex = Number(target.dataset.variant);
         s.imageIndex = 0;
         const newVariant = product.variants[s.variantIndex];
-        if (!newVariant.sizes[s.selectedSize]) {
-          s.selectedSize = SIZE_ORDER.find(sz => newVariant.sizes[sz]) || null;
+        if (!newVariant.sizes[s.selectedSize] || newVariant.sizes[s.selectedSize] <= 0) {
+          s.selectedSize = SIZE_ORDER.find(sz => newVariant.sizes[sz] > 0) || null;
         }
       } else if (action === "size") {
         s.selectedSize = target.dataset.size;
@@ -1723,6 +1814,10 @@
         }
       }
     }
+
+    // Lien du bouton "Nous contacter sur WhatsApp"
+    document.getElementById("contact-whatsapp-btn").href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour MEYB STORE, j'ai une question.")}`;
 
     renderCart();
     loadCatalogFromSheet();
